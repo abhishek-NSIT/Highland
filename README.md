@@ -21,3 +21,13 @@ npm run dev
 ```
 
 Build: `npm run build` (static files in `dist/`, open with any static host).
+
+### Share URL for Aravind
+
+The `gh-pages` branch is already pushed. Turn on Pages once (repo **Settings → Pages → Deploy from a branch → `gh-pages` / root**). Then the share link is:
+
+**https://abhishek-NSIT.github.io/Highland/#/**
+
+Until Pages is on, that URL 404s. Do not send Aravind a 404.
+
+A GitHub Actions workflow (`.github/workflows/pages.yml`) can also publish from this branch if Pages source is set to **GitHub Actions**.

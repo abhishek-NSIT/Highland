@@ -4,7 +4,8 @@
 **To:** Aravind Bhat · panachehv@gmail.com · WhatsApp 9019227097  
 **Did not stay.** No fees in email/WA. No invented revenue. Commercial numbers: **call only**.
 
-Prototype (after deploy): see README. Live site to demo first: https://highlandestate.in/
+Prototype share URL (after GitHub Pages is enabled on branch `gh-pages`): **https://abhishek-NSIT.github.io/Highland/#/**  
+Until then the URL 404s — enable Pages before sending. Live site to demo first: https://highlandestate.in/
 
 ---
 
@@ -40,7 +41,7 @@ That’s the leak: the stay is an estate stay; the site still behaves like a bro
 
 I put a private sketch here — photos from your estate, one enquiry, no invented tariffs, and the form does not pretend to email reservations:
 
-[PROTOTYPE_URL]
+https://abhishek-NSIT.github.io/Highland/#/
 
 If useful, I’m happy to walk the live site and this sketch with you on a call or on WhatsApp. No pitch deck, no daily revenue claims.
 
@@ -51,7 +52,7 @@ Abhishek Chawla
 
 ## 4. Short WhatsApp (9019227097)
 
-Aravind — Abhishek here. Looked at highlandestate.in. Book/Check Now currently opens a booking page that says property not found; packages still dump to a call. Guests already talk about the stream and the table. I sketched one stay-enquiry path (private, not live booking): [PROTOTYPE_URL]  
+Aravind — Abhishek here. Looked at highlandestate.in. Book/Check Now currently opens a booking page that says property not found; packages still dump to a call. Guests already talk about the stream and the table. I sketched one stay-enquiry path (private, not live booking): https://abhishek-NSIT.github.io/Highland/#/  
 Happy to walk the live site + this on a call. No invented numbers.
 
 ---
