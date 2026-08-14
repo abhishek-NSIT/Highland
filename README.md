@@ -1,1 +1,23 @@
-# Highland
+# Highland Estate — conversion prototype
+
+Private sketch for Aravind / Panache. **Not a live booking site.**
+
+## For Abhishek
+
+Pitch copy (email, WhatsApp, verbal, demo, call commercials): [`PITCH_PACK.md`](./PITCH_PACK.md)  
+Phase 1 research: [`PHASE1_HIGHLAND_ESTATE.md`](./PHASE1_HIGHLAND_ESTATE.md)
+
+## Prototype
+
+- Photo-led, **one primary CTA**: Enquire for a stay quote  
+- Hash routes (`#/stay/...`, `#/enquire`)  
+- Enquire **does not email** reservations; optional WhatsApp handoff to their public number  
+- **No invented tariffs** — “reservations will quote”  
+- Photos from [highlandestate.in](https://highlandestate.in/) (their gallery / rooms)
+
+```bash
+npm install
+npm run dev
+```
+
+Build: `npm run build` (static files in `dist/`, open with any static host).
