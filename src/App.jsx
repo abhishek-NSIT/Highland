@@ -1,28 +1,15 @@
 import { Link, NavLink, Route, Routes, useNavigate, useSearchParams } from "react-router-dom";
 import { useMemo, useState } from "react";
 
-const asset = (name) => `${import.meta.env.BASE_URL}photos/${name}`;
-
-const MEDIA = {
-  streamMove: asset("stream-move.mp4"),
-  stream: asset("stream-falls.jpg"),
-  walk: asset("stream-walk.jpg"),
-  night: asset("night.jpg"),
-  house: asset("house.png"),
-  room: asset("room-wide.jpg"),
-  lounge: asset("lounge.jpg"),
-  table: asset("table.jpg"),
-  veranda: asset("veranda-swing.jpg"),
-  mist: asset("mist-estate.jpg"),
-};
-
-const YT = "Tnq_6kaxlFg";
-
 const STAYS = {
   weekend: {
     title: "A weekend on the water",
-    photo: MEDIA.night,
     who: "The whole Highland stay — heritage house, the table, the stream below.",
+    frame: {
+      kicker: "Film",
+      title: "Looping stream from below the house",
+      body: "Twenty to forty seconds, muted, the water guests already talk about. Not a still. Not a stock river.",
+    },
     included: [
       "Sleep in the old house or a cottage",
       "Meals as Highland already serves them",
@@ -31,8 +18,12 @@ const STAYS = {
   },
   two: {
     title: "Quiet for two",
-    photo: MEDIA.room,
     who: "The veranda, the antique rooms, an unhurried table.",
+    frame: {
+      kicker: "Still / slow film",
+      title: "The veranda and one dressed heritage room",
+      body: "Warm light, made bed, the swing. A photograph that holds a full screen — not a wide-angle snapshot.",
+    },
     included: [
       "A quieter room when it is free",
       "Meals quoted with the stay",
@@ -41,8 +32,12 @@ const STAYS = {
   },
   friends: {
     title: "The house, full",
-    photo: MEDIA.lounge,
     who: "Family, friends, a riding group — one table, enough beds.",
+    frame: {
+      kicker: "Still",
+      title: "The long table, laid, people in frame",
+      body: "The meal as the stay. Faces optional. No stock credit-card photo.",
+    },
     included: [
       "Rooms mixed to the group",
       "Shared meals",
@@ -51,20 +46,14 @@ const STAYS = {
   },
 };
 
-function StreamFilm({ className = "media-fill" }) {
-  const src = `https://www.youtube-nocookie.com/embed/${YT}?autoplay=1&mute=1&controls=0&rel=0&modestbranding=1&playsinline=1&loop=1&playlist=${YT}&showinfo=0&iv_load_policy=3`;
+function Frame({ kicker, title, body, corner }) {
   return (
-    <div className={className}>
-      <video autoPlay muted loop playsInline poster={MEDIA.stream}>
-        <source src={MEDIA.streamMove} type="video/mp4" />
-      </video>
-      <div className="yt-wrap" aria-hidden="true">
-        <iframe
-          title="Highland stream"
-          src={src}
-          allow="autoplay; encrypted-media"
-          tabIndex={-1}
-        />
+    <div className="frame">
+      <div className="frame-mark" />
+      <div className={`frame-copy${corner ? " corner" : ""}`}>
+        <p className="kicker">{kicker}</p>
+        <strong>Here: {title}</strong>
+        <p>{body}</p>
       </div>
     </div>
   );
@@ -73,7 +62,7 @@ function StreamFilm({ className = "media-fill" }) {
 function Banner() {
   return (
     <div className="banner">
-      <span>Private prototype · not a live booking site</span>
+      <span>Private prototype · frames are labeled, not filled with weak photos</span>
       <Link to="/why">Why this exists</Link>
     </div>
   );
@@ -97,9 +86,14 @@ function Home() {
     <>
       <Nav overHero />
       <section className="hero">
-        <StreamFilm />
-        <div className="hero-shade" />
-        <div className="grain" />
+        <div className="media-fill">
+          <Frame
+            corner
+            kicker="Hero · moving picture"
+            title="Looping film of the stream below the house"
+            body="Muted, full screen, no YouTube chrome. The water is the stay. Shoot on a visit if the current clips are not clean enough."
+          />
+        </div>
         <div className="hero-copy">
           <p className="kicker">Sakleshpur · coffee estate</p>
           <h1>The stream moves. The house waits.</h1>
@@ -118,7 +112,11 @@ function Home() {
 
       <article className="chapter">
         <div className="chapter-media">
-          <img src={MEDIA.walk} alt="The estate stream" />
+          <Frame
+            kicker="Chapter · film or still"
+            title="Walking the stream"
+            body="A slow move along the water. Same place guests name in reviews."
+          />
         </div>
         <div className="chapter-copy">
           <p className="kicker">The stay</p>
@@ -157,13 +155,21 @@ function Home() {
           </Link>
         </div>
         <div className="chapter-media">
-          <img src={MEDIA.table} alt="The table at Highland" />
+          <Frame
+            kicker="Still"
+            title="The table, from above, food in the house crockery"
+            body="One generous frame. No stock ‘islands’ brochure. No fake card."
+          />
         </div>
       </article>
 
       <section className="full-still">
-        <img src={MEDIA.night} alt="The heritage house at night" />
-        <div className="hero-shade" />
+        <Frame
+          corner
+          kicker="Still · dusk or night"
+          title="The heritage house across the lawn"
+          body="Held, warm, wide. The building guests arrive to — not the dirt gate, not a collage."
+        />
         <div className="cap">
           <p className="kicker">Maranahalli</p>
           <h2>Then the house.</h2>
@@ -181,9 +187,8 @@ function StayPage({ id }) {
       <Nav />
       <section className="hero" style={{ minHeight: "72svh", height: "72svh" }}>
         <div className="media-fill">
-          <img src={stay.photo} alt="" />
+          <Frame corner kicker={stay.frame.kicker} title={stay.frame.title} body={stay.frame.body} />
         </div>
-        <div className="hero-shade" />
         <div className="hero-copy">
           <p className="kicker">The stay</p>
           <h1>{stay.title}</h1>
@@ -335,11 +340,12 @@ function Why() {
       <Nav />
       <section className="page">
         <p className="kicker">For Highland</p>
-        <h1 style={{ fontSize: "clamp(36px, 6vw, 64px)" }}>Why this exists</h1>
+        <h1 style={{ fontSize: "clamp(36px, 6vw, 64px)" }}>Why the frames are empty</h1>
         <p className="lede" style={{ color: "var(--mute)", marginTop: 24 }}>
-          The live site still opens a room engine that does not load. This sketch puts the moving
-          stream first — the same film Highland already uses — then one stay enquiry. It is not a
-          live booking site.
+          Public photos on the live site are not strong enough to carry a full-screen stay. Filling
+          them would make the sketch look cheaper than the estate. Each blank says the exact film
+          or still that belongs there — stream, table, house — after a visit or a clean clip from
+          you. The conversion path is real: one stay, one enquiry. This is not a live booking site.
         </p>
         <p style={{ marginTop: 32 }}>
           <NavLink className="cta" to="/">
@@ -363,7 +369,7 @@ export default function App() {
         <Route path="/enquire" element={<Enquire />} />
         <Route path="/why" element={<Why />} />
       </Routes>
-      <footer>Highland Estate · Sakleshpur · Prototype</footer>
+      <footer>Highland Estate · Sakleshpur · Prototype · Weak photos left out on purpose</footer>
     </>
   );
 }
