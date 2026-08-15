@@ -1,28 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-
-const HERO = [
-  { src: './photos/walk-ridge.jpg', alt: 'Ridge walk across the Wayanad hills at Fringe Ford' },
-  { src: './photos/canopy.jpg', alt: 'The bungalow in a clearing of forest canopy' },
-  { src: './photos/waterfall.jpg', alt: 'A waterfall on the estate' },
-  { src: './photos/stream.jpg', alt: 'Stream and old-growth forest' },
-  { src: './photos/leopard.jpg', alt: 'Leopard on the estate landscape' },
-]
-
-const GALLERY = [
-  { src: './photos/bungalow.jpg', alt: 'Heritage bungalow under the tree' },
-  { src: './photos/chair.jpg', alt: 'Stone room and planter’s chair' },
-  { src: './photos/table.jpg', alt: 'Meals at the long table' },
-  { src: './photos/hills-1.jpg', alt: 'Hill country' },
-  { src: './photos/room-b.jpg', alt: 'Wood and stone room' },
-  { src: './photos/lagoon.jpg', alt: 'Water on the estate' },
-  { src: './photos/food-2.jpg', alt: 'Kitchen and table' },
-  { src: './photos/plantation.jpg', alt: 'Plantation returning to forest' },
-  { src: './photos/room-c.jpg', alt: 'Bedroom' },
-  { src: './photos/gal-16.jpg', alt: 'Forest interior' },
-  { src: './photos/room-2.jpg', alt: 'Room light' },
-  { src: './photos/nilgiris.jpg', alt: 'Nilgiri range' },
-]
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 function ScrollTop() {
   const { pathname } = useLocation()
@@ -32,250 +9,384 @@ function ScrollTop() {
   return null
 }
 
-function Nav() {
+function Header() {
   return (
-    <header className="nav">
-      <Link to="/" className="mark">
-        Fringe Ford
-      </Link>
-      <Link to="/enquire" className="nav-cta">
-        Request the stay
-      </Link>
+    <header className="site-header">
+      <div className="container site-header-inner">
+        <Link to="/" className="brand">
+          Fringe Ford
+        </Link>
+        <nav className="nav-links">
+          <Link to="/">The stay</Link>
+          <Link to="/">The house</Link>
+          <NavLink to="/enquire" className="nav-enquire">
+            Request the stay
+          </NavLink>
+        </nav>
+      </div>
     </header>
   )
 }
 
-function Hero() {
-  const [i, setI] = useState(0)
-  useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % HERO.length), 5200)
-    return () => clearInterval(t)
-  }, [])
+function Hero({ compact, kicker, title, lead, image, imageAlt }) {
   return (
-    <section className="hero">
-      {HERO.map((shot, n) => (
-        <img
-          key={shot.src}
-          src={shot.src}
-          alt={shot.alt}
-          className={n === i ? 'hero-shot is-on' : 'hero-shot'}
-        />
-      ))}
-      <div className="hero-veil" />
-      <div className="hero-copy">
-        <p className="eyebrow">Wayanad · Talapoya</p>
-        <h1>
-          Get lost.
-          <em> Then eat, walk, and sleep.</em>
-        </h1>
-        <p className="lede">
-          Five rooms in a 520-acre wilderness. Three meals. Guided walks. No
-          signal at the house. That is the stay — not a room night.
-        </p>
-        <Link to="/enquire" className="btn">
-          Request the stay
-        </Link>
+    <section className={compact ? 'hero hero-compact' : 'hero'}>
+      <div className="hero-media">
+        <img src={image} alt={imageAlt} />
       </div>
-      <p className="hero-count">
-        {String(i + 1).padStart(2, '0')} / {String(HERO.length).padStart(2, '0')}
-      </p>
+      <div className="container hero-content">
+        <div className="hero-plate fade-up">
+          <p className="eyebrow">{kicker}</p>
+          <h1>{title}</h1>
+          {lead ? <p className="hero-lead">{lead}</p> : null}
+          {!compact ? (
+            <div className="hero-actions">
+              <Link to="/enquire" className="btn btn-gold">
+                Request the stay
+              </Link>
+              <a href="#the-stay" className="text-link-light">
+                What the nights include
+              </a>
+            </div>
+          ) : null}
+        </div>
+      </div>
     </section>
   )
 }
 
-function Home() {
+function StickyAsk({ visible }) {
   return (
-    <>
-      <Hero />
-
-      <section className="facts">
-        <div>
-          <strong>5</strong>
-          <span>rooms · 10–12 people</span>
-        </div>
-        <div>
-          <strong>520</strong>
-          <span>acres of wilderness</span>
-        </div>
-        <div>
-          <strong>All meals</strong>
-          <span>tea, walks, the house</span>
-        </div>
-        <div>
-          <strong>No signal</strong>
-          <span>no TV, no wifi at lodging</span>
-        </div>
-      </section>
-
-      <section className="split">
-        <div className="split-copy">
-          <p className="eyebrow">The product</p>
-          <h2>You are not booking a room. You are taking the forest for a few nights.</h2>
-          <p>
-            Fringe Ford is a British-era house on land that has been quietly
-            given back to the hills. Guests come for the walks, the table, and
-            the fact that the phone does not work. The live site still asks
-            them to “Book Now” as if this were a hotel room engine.
-          </p>
-          <p>
-            This page is a prototype of the stay: one request, dates, and a
-            conversation with the house — not a third-party room grid.
-          </p>
-        </div>
-        <img src="./photos/bungalow.jpg" alt="The house under the tree" />
-      </section>
-
-      <section className="film">
-        <div className="film-copy">
-          <p className="eyebrow">Their film</p>
-          <h2>The estate already has moving pictures. The booking path does not use them.</h2>
-          <p>
-            This is Fringe Ford’s own film, from their YouTube channel. The
-            stills on this page are from their site. Nothing here is a blank
-            frame.
-          </p>
-        </div>
-        <div className="film-frame">
-          <iframe
-            title="Fringe Ford, Wayanad"
-            src="https://www.youtube-nocookie.com/embed/lmjCrZoWrig?rel=0&modestbranding=1"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
-      </section>
-
-      <section className="people">
-        <div className="person">
-          <img src="./photos/shaji.jpg" alt="Shaji, naturalist at Fringe Ford" />
-          <div>
-            <p className="eyebrow">The walk</p>
-            <h2>Shaji is the stay.</h2>
-            <p>
-              Guests write about morning and evening walks, prints, scats,
-              birds, and the rare luck of leopard or bison — always with the
-              same name. The tariff already includes guided walks. The website
-              still sells rooms.
-            </p>
-          </div>
-        </div>
-        <div className="person reverse">
-          <div className="phone-film">
-            <video
-              src="./video/walk-portrait.mp4"
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="./photos/stream.jpg"
-            />
-          </div>
-          <div>
-            <p className="eyebrow">On the ground</p>
-            <h2>Moving forest, not a brochure list.</h2>
-            <p>
-              This clip is from their own media library. The walk is wet,
-              close, and slow. We do not reprint trek names. We show the
-              ground.
-            </p>
-          </div>
-        </div>
-        <div className="person">
-          <img src="./photos/table.jpg" alt="The dining table at Fringe Ford" />
-          <div>
-            <p className="eyebrow">The table</p>
-            <h2>Muthu cooks. You sit. That is half the night.</h2>
-            <p>
-              Three meals and tea are in the published tariff. Reviews talk
-              about the food as much as the forest. A room engine cannot sell
-              that.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="rooms">
-        <p className="eyebrow">The house</p>
-        <h2>Five rooms. Stone, wood, a window onto the trees. No television.</h2>
-        <div className="room-grid">
-          <figure>
-            <img src="./photos/chair.jpg" alt="Sitting room with stone walls" />
-            <figcaption>The sitting room</figcaption>
-          </figure>
-          <figure>
-            <img src="./photos/room-c.jpg" alt="Bedroom" />
-            <figcaption>A bedroom</figcaption>
-          </figure>
-          <figure>
-            <img src="./photos/room-b.jpg" alt="Wood interior" />
-            <figcaption>Wood and light</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section className="mosaic">
-        {GALLERY.map((g) => (
-          <img key={g.src} src={g.src} alt={g.alt} />
-        ))}
-      </section>
-
-      <section
-        className="tariff"
-        style={{
-          backgroundImage:
-            'linear-gradient(180deg, rgba(12,18,16,0.55), rgba(12,18,16,0.82)), url(./photos/history.jpg)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
-        <p className="eyebrow">Published tariff</p>
-        <h2>
-          From ₹14,000 a night, twin-share.
-        </h2>
-        <p>
-          Their tariff page: three meals, tea and snacks, and guided walks for
-          two. GST 18% extra. Pickup from Thalapoya (Mass nursery) is ₹500 one
-          way, not in the rate. Weekday rates: they say check the booking app
-          — this prototype does not invent a weekday number.
+    <div className={visible ? 'sticky-ask is-visible' : 'sticky-ask'}>
+      <div className="container sticky-ask-inner">
+        <p className="sticky-ask-copy">
+          <strong>Five rooms. Meals. Walks. No signal.</strong>
+          <span> Dates go to the house — not a hotel room engine.</span>
         </p>
-        <ul>
-          <li>Five rooms. Ten to twelve people.</li>
-          <li>No cell coverage at the lodging. No stocked alcohol.</li>
-          <li>Not built around children. Walks are a guide’s call.</li>
-        </ul>
-        <Link to="/enquire" className="btn">
+        <Link to="/enquire" className="btn btn-primary">
           Request the stay
         </Link>
+      </div>
+    </div>
+  )
+}
+
+function Home() {
+  const sentinel = useRef(null)
+  const [ask, setAsk] = useState(false)
+
+  useEffect(() => {
+    const el = sentinel.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => setAsk(!entry.isIntersecting),
+      { threshold: 0 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  return (
+    <>
+      <Hero
+        kicker="Wayanad · Talapoya"
+        title="Get lost."
+        lead="A British-era house in 520 acres of wilderness. Five rooms. Three meals. Guided walks. No telephone at the lodging. That is the stay."
+        image="./photos/walk-ridge.jpg"
+        imageAlt="A ridge walk across the Fringe Ford hills"
+      />
+      <div ref={sentinel} className="hero-sentinel" />
+
+      <section className="section">
+        <div className="container section-head">
+          <p className="eyebrow dark">The land</p>
+          <h2>Forest has taken the plantation back. The house is still here.</h2>
+          <p>
+            Discovered as an estate in 1912. Named Fringe Ford. Today it is a
+            working wilderness — pepper, cardamom and coffee still on some
+            slopes, and a large portion given over to the animals that use
+            these hills.
+          </p>
+        </div>
+        <div className="photo-strip">
+          <figure className="photo-strip-item">
+            <img src="./photos/canopy.jpg" alt="The bungalow in the forest canopy" />
+            <figcaption>The clearing</figcaption>
+          </figure>
+          <figure className="photo-strip-item">
+            <img src="./photos/waterfall.jpg" alt="Waterfall on the estate" />
+            <figcaption>Water</figcaption>
+          </figure>
+          <figure className="photo-strip-item">
+            <img src="./photos/leopard.jpg" alt="Leopard" />
+            <figcaption>Luck, when it comes</figcaption>
+          </figure>
+          <figure className="photo-strip-item">
+            <img src="./photos/stream.jpg" alt="Stream through old forest" />
+            <figcaption>The walk</figcaption>
+          </figure>
+        </div>
       </section>
 
-      <section className="voices">
-        <p className="eyebrow">What guests already say</p>
-        <blockquote>
-          “Totally cut off from the real world. No phones, no TV, just the
-          sounds of nature.”
-        </blockquote>
-        <blockquote>
-          “Shaji the guide made our stay… morning and evening. We looked for
-          evidence, trails, scats and prints.”
-        </blockquote>
-        <blockquote>
-          “Walks in the forest with the venerable Shaji were rejuvenating.”
-        </blockquote>
-        <p className="fine">
-          Lines taken from testimonials already published on fringeford.com.
-          Google ratings are not quoted here until they are opened on Maps.
-        </p>
+      <section id="the-stay" className="section section-tight">
+        <div className="container section-head">
+          <p className="eyebrow dark">The stay</p>
+          <h2>You do not pick a room. You take the forest for a few nights.</h2>
+          <p>
+            The published tariff is already written this way: meals, tea, and
+            guided walks for two. The house holds ten to twelve people. There
+            is no television, and no cell coverage around the lodging.
+          </p>
+        </div>
+        <div className="container intent-grid">
+          {[
+            {
+              img: './photos/shaji.jpg',
+              alt: 'Shaji, naturalist',
+              title: 'The walk',
+              copy: 'Morning and evening, with Shaji. Prints, birds, the rare animal. Included.',
+            },
+            {
+              img: './photos/table.jpg',
+              alt: 'The dining table',
+              title: 'The table',
+              copy: 'Three meals and tea. Muthu cooks. You sit when you come back from the hill.',
+            },
+            {
+              img: './photos/chair.jpg',
+              alt: 'Stone sitting room',
+              title: 'The house',
+              copy: 'Five rooms. Stone, wood, a window onto trees. No television.',
+            },
+            {
+              img: './photos/ridge.jpg',
+              alt: 'Open ridge',
+              title: 'The silence',
+              copy: 'No signal at the lodging. The closest town is twenty kilometres.',
+            },
+          ].map((card) => (
+            <Link to="/enquire" className="intent-card" key={card.title}>
+              <img src={card.img} alt={card.alt} />
+              <div className="intent-card-body">
+                <h3>{card.title}</h3>
+                <p>{card.copy}</p>
+                <span className="intent-go">Request dates</span>
+              </div>
+            </Link>
+          ))}
+        </div>
       </section>
 
-      <section className="end">
-        <img src="./photos/ridge.jpg" alt="Open ridge" />
-        <div>
-          <h2>Write for dates. The forest does the rest.</h2>
-          <Link to="/enquire" className="btn">
+      <section className="photo-moment">
+        <div className="photo-moment-media">
+          <img src="./photos/shaji.jpg" alt="Shaji with a trail camera" />
+          <span className="photo-caption">Shaji · the walks</span>
+        </div>
+        <div className="photo-moment-copy">
+          <p className="eyebrow">Who you walk with</p>
+          <h2>Guests do not write about the booking engine. They write about Shaji.</h2>
+          <p>
+            Morning and evening on the estate. Evidence, trails, scats, prints
+            — and sometimes the animals themselves. The walks are in the
+            tariff. The forest decides what you see.
+          </p>
+          <Link to="/enquire" className="btn btn-gold">
             Request the stay
           </Link>
         </div>
       </section>
+
+      <section className="photo-moment is-reverse">
+        <div className="photo-moment-media">
+          <img src="./photos/table.jpg" alt="Lunch at the long table" />
+          <span className="photo-caption">The table</span>
+        </div>
+        <div className="photo-moment-copy">
+          <p className="eyebrow">Who cooks</p>
+          <h2>Muthu’s food is half the night.</h2>
+          <p>
+            Guests already say this on the live site. Enormous meals, vegetarian
+            possible, served when people return from different walks. A room
+            night cannot hold that.
+          </p>
+        </div>
+      </section>
+
+      <section className="section film-section">
+        <div className="container split">
+          <div className="section-head" style={{ marginBottom: 0 }}>
+            <p className="eyebrow dark">Their film</p>
+            <h2>The estate, moving.</h2>
+            <p>
+              From the Fringe Ford YouTube channel. Watch it before you write
+              for dates.
+            </p>
+            <div className="phone-film">
+              <video
+                src="./video/walk-portrait.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                poster="./photos/stream.jpg"
+              />
+              <span>A walk, from their own library</span>
+            </div>
+          </div>
+          <div className="film-frame">
+            <iframe
+              title="Fringe Ford, Wayanad"
+              src="https://www.youtube-nocookie.com/embed/lmjCrZoWrig?rel=0&modestbranding=1"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="the-house" className="section">
+        <div className="container section-head">
+          <p className="eyebrow dark">The house</p>
+          <h2>Five rooms. Ten to twelve people. The forest at the window.</h2>
+          <p>
+            Nostalgia bungalow, heavy wood, bathrooms with window-walls. No
+            internet. No television. You spend most of the day outside anyway.
+          </p>
+        </div>
+        <div className="container house-grid">
+          {[
+            ['./photos/bungalow.jpg', 'The bungalow under the tree'],
+            ['./photos/chair.jpg', 'Stone sitting room'],
+            ['./photos/room-c.jpg', 'A bedroom'],
+            ['./photos/room-b.jpg', 'Wood and light'],
+            ['./photos/room-2.jpg', 'The room in daylight'],
+            ['./photos/muthu.jpg', 'Muthu'],
+          ].map(([src, alt]) => (
+            <figure key={src} className="house-card">
+              <img src={src} alt={alt} />
+              <figcaption>{alt}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="section-tight">
+        <div className="container mosaic">
+          {[
+            './photos/hills-1.jpg',
+            './photos/lagoon.jpg',
+            './photos/flora.jpg',
+            './photos/plantation.jpg',
+            './photos/gal-16.jpg',
+            './photos/nilgiris.jpg',
+            './photos/food-2.jpg',
+            './photos/gal-04.jpg',
+          ].map((src) => (
+            <img key={src} src={src} alt="" />
+          ))}
+        </div>
+      </section>
+
+      <section id="tariff" className="section">
+        <div className="container split">
+          <div>
+            <p className="eyebrow dark">Published tariff</p>
+            <p className="price">₹14,000</p>
+            <p className="price-note">
+              Per night, twin-share, as written on their tariff page. Three
+              meals, tea and snacks, guided walks for two. GST 18% extra.
+            </p>
+            <div className="chip-row">
+              <span className="chip">5 rooms</span>
+              <span className="chip">10–12 people</span>
+              <span className="chip">Walks included</span>
+              <span className="chip">No signal at lodging</span>
+            </div>
+            <ul className="list">
+              <li>Weekday rates: they ask you to check with the house — this page does not invent a number.</li>
+              <li>Pickup from Thalapoya (Mass nursery) is ₹500 one way, not in the tariff.</li>
+              <li>No stocked alcohol. Closest town is 20 km.</li>
+              <li>Not equipped around children. Walks are a guide’s call.</li>
+            </ul>
+            <div className="cta-bar">
+              <Link to="/enquire" className="btn btn-primary">
+                Request the stay
+              </Link>
+            </div>
+          </div>
+          <div className="media-frame">
+            <img src="./photos/bungalow.jpg" alt="Fringe Ford bungalow" />
+          </div>
+        </div>
+      </section>
+
+      <section className="section voices">
+        <div className="container">
+          <p className="eyebrow dark">Already said, on their own site</p>
+          <blockquote>
+            “Totally cut off from the real world. No phones, no TV, just the
+            sounds of nature.”
+          </blockquote>
+          <blockquote>
+            “Shaji the guide made our stay… morning and evening. We looked for
+            evidence, trails, scats and prints.”
+          </blockquote>
+          <blockquote>
+            “Walks in the forest with the venerable Shaji were rejuvenating.”
+          </blockquote>
+          <p className="muted small">
+            From testimonials published on fringeford.com. Star ratings from
+            Google are not quoted here.
+          </p>
+        </div>
+      </section>
+
+      <section className="section arrive">
+        <div className="container split">
+          <div className="media-frame">
+            <img src="./photos/history.jpg" alt="The approach through the hills" />
+          </div>
+          <div>
+            <p className="eyebrow dark">Getting there</p>
+            <h2>Leave the car. The last stretch is theirs.</h2>
+            <p className="muted">
+              They recommend leaving your vehicle at the designated pick-up and
+              coming up in their van. Thalapoya pickup is published at ₹500 one
+              way.
+            </p>
+            <div className="timeline">
+              <div className="timeline-item">
+                <strong>Kannur</strong>
+                <span>80 km · about 2 hours from the airport, as they publish.</span>
+              </div>
+              <div className="timeline-item">
+                <strong>Calicut</strong>
+                <span>135 km · about 3.5 hours from the airport, as they publish.</span>
+              </div>
+              <div className="timeline-item">
+                <strong>Towns</strong>
+                <span>Thalassery 60 km · Kannur 75 km.</span>
+              </div>
+              <div className="timeline-item">
+                <strong>The land</strong>
+                <span>27 streams. Two waterfalls a walk away. Kabini begins here.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="end-cta">
+        <img src="./photos/canopy.jpg" alt="" />
+        <div className="container end-cta-copy">
+          <h2>Write for dates. The forest does the rest.</h2>
+          <Link to="/enquire" className="btn btn-gold">
+            Request the stay
+          </Link>
+        </div>
+      </section>
+
+      <StickyAsk visible={ask} />
     </>
   )
 }
@@ -298,7 +409,11 @@ function Enquire() {
 
   function onSubmit(e) {
     e.preventDefault()
-    const payload = { ...form, savedAt: new Date().toISOString(), property: 'Fringe Ford' }
+    const payload = {
+      ...form,
+      savedAt: new Date().toISOString(),
+      property: 'Fringe Ford',
+    }
     try {
       const prev = JSON.parse(localStorage.getItem('fringeFordEnquiries') || '[]')
       prev.push(payload)
@@ -314,80 +429,122 @@ function Enquire() {
   )}`
 
   return (
-    <section className="enquire">
-      <p className="eyebrow">Request the stay</p>
-      <h1>Dates, people, a note. Then Anil’s team replies.</h1>
-      <p className="lede">
-        This prototype does not email fringeford@gmail.com. It stores the
-        request in this browser. You can also open WhatsApp to the number
-        published on their site.
-      </p>
-
-      {sent ? (
-        <div className="thanks">
-          <p>Saved on this device. Nothing was sent to the property from this page.</p>
-          <a className="btn" href={wa} target="_blank" rel="noreferrer">
-            Continue on WhatsApp
-          </a>
-          <Link to="/" className="text-link">
-            Back to the stay
-          </Link>
-        </div>
-      ) : (
-        <form onSubmit={onSubmit}>
-          <label>
-            Name
-            <input required value={form.name} onChange={(e) => set('name', e.target.value)} />
-          </label>
-          <label>
-            Phone
-            <input required value={form.phone} onChange={(e) => set('phone', e.target.value)} />
-          </label>
-          <label>
-            Email
-            <input type="email" value={form.email} onChange={(e) => set('email', e.target.value)} />
-          </label>
-          <div className="row">
-            <label>
-              Arrive
-              <input type="date" required value={form.arrive} onChange={(e) => set('arrive', e.target.value)} />
-            </label>
-            <label>
-              Depart
-              <input type="date" required value={form.depart} onChange={(e) => set('depart', e.target.value)} />
-            </label>
+    <>
+      <Hero
+        compact
+        kicker="Request the stay"
+        title="Dates, people, a note."
+        lead="The house replies. This page does not send email to fringeford@gmail.com."
+        image="./photos/canopy.jpg"
+        imageAlt="Fringe Ford from above"
+      />
+      <section className="section">
+        <div className="container split">
+          <div className="panel">
+            {sent ? (
+              <div className="form-success">
+                <h2>Saved on this device.</h2>
+                <p>
+                  Nothing was sent to the property from this prototype. You can
+                  continue on WhatsApp to the number published on their site.
+                </p>
+                <div className="cta-bar">
+                  <a className="btn btn-primary" href={wa} target="_blank" rel="noreferrer">
+                    Continue on WhatsApp
+                  </a>
+                  <Link to="/" className="text-link">
+                    Back to the stay
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <form className="form" onSubmit={onSubmit}>
+                <div className="field">
+                  <label htmlFor="name">Name</label>
+                  <input id="name" required value={form.name} onChange={(e) => set('name', e.target.value)} />
+                </div>
+                <div className="field">
+                  <label htmlFor="phone">Phone</label>
+                  <input id="phone" required value={form.phone} onChange={(e) => set('phone', e.target.value)} />
+                </div>
+                <div className="field">
+                  <label htmlFor="email">Email</label>
+                  <input id="email" type="email" value={form.email} onChange={(e) => set('email', e.target.value)} />
+                </div>
+                <div className="field-row">
+                  <div className="field">
+                    <label htmlFor="arrive">Arrive</label>
+                    <input id="arrive" type="date" required value={form.arrive} onChange={(e) => set('arrive', e.target.value)} />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="depart">Depart</label>
+                    <input id="depart" type="date" required value={form.depart} onChange={(e) => set('depart', e.target.value)} />
+                  </div>
+                </div>
+                <div className="field">
+                  <label htmlFor="people">People</label>
+                  <input id="people" value={form.people} onChange={(e) => set('people', e.target.value)} />
+                </div>
+                <div className="field">
+                  <label htmlFor="note">A note for the house</label>
+                  <textarea id="note" value={form.note} onChange={(e) => set('note', e.target.value)} />
+                </div>
+                <button type="submit" className="btn btn-primary btn-block">
+                  Save request
+                </button>
+                <p className="muted small">
+                  Prototype only: stored in this browser. WhatsApp uses +91 98454 42224.
+                </p>
+              </form>
+            )}
           </div>
-          <label>
-            People
-            <input value={form.people} onChange={(e) => set('people', e.target.value)} />
-          </label>
-          <label>
-            Note for the house
-            <textarea rows="4" value={form.note} onChange={(e) => set('note', e.target.value)} />
-          </label>
-          <button type="submit" className="btn">
-            Save request
-          </button>
-        </form>
-      )}
-    </section>
+          <div>
+            <div className="media-frame">
+              <img src="./photos/chair.jpg" alt="The sitting room" />
+            </div>
+            <p className="muted small" style={{ marginTop: '1rem' }}>
+              From ₹14,000 twin-share as published — meals, tea, walks. Anil’s
+              team coordinates. Shaji walks. Muthu cooks.
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
 
 function Footer() {
   return (
-    <footer className="foot">
-      <p>Prototype of the stay — not the live Fringe Ford website.</p>
-      <p>Photos and film from fringeford.com and their YouTube channel.</p>
+    <footer className="footer">
+      <div className="container footer-grid">
+        <div>
+          <p className="brand">Fringe Ford</p>
+          <p className="muted small">Get lost. Wayanad.</p>
+        </div>
+        <div className="footer-contact">
+          <p>Fringe Ford Estate, Cherrakarra P.O.</p>
+          <p>Talapoya, Mananthavadi, Wayanad</p>
+          <p>
+            <a href="tel:+919845442224">+91 98454 42224</a>
+          </p>
+          <p className="muted small" style={{ marginTop: '0.7rem' }}>
+            Prototype of the stay — photographs and film from fringeford.com
+            and their YouTube channel. Not the live website.
+          </p>
+        </div>
+      </div>
     </footer>
   )
 }
 
 export default function App() {
   return (
-    <div className="app">
+    <div className="app-shell">
       <ScrollTop />
-      <Nav />
+      <div className="proto-banner">
+        Prototype of the stay — not fringeford.com
+      </div>
+      <Header />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/enquire" element={<Enquire />} />
